@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มลงทะเบียนนักศึกษาใหม่ (Tailwind CSS)</title>
+    
+    <!-- นำเข้าฟอนต์ภาษาไทย Sarabun จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- นำเข้า Tailwind CSS ผ่าน CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans text-[16px] leading-relaxed bg-[#f0f4f8] text-[#333333] min-h-screen flex flex-col">
+
+    <!-- ส่วนหัว #main-header -->
+    <header id="main-header" class="bg-[#1e40af] text-white text-center py-[30px] px-[20px] shadow-md">
+        <h1 class="text-[26px] font-bold mb-2">
+            แบบฟอร์มลงทะเบียนนักศึกษาใหม่ <span class="text-[#fde047] font-bold">ประจำปีการศึกษา 2569</span>
+        </h1>
+        <p class="text-[15px] text-[#e0e7ff]">
+            กรุณากรอกข้อมูลให้ครบถ้วน ช่องที่มีเครื่องหมาย <span class="text-[#fca5a5] font-bold">*</span> จำเป็นต้องกรอก
+        </p>
+    </header>
+
+    <!-- กล่องคอนเทนเนอร์หลัก .form-container -->
+    <main class="flex-grow">
+        <div class="w-[80%] max-w-[700px] mx-auto my-[20px] bg-white p-[30px] rounded-[12px] shadow-[0_4px_12px_rgba(0,0,0,0.08)]">
+            <form action="#" method="post">
+                
+                <!-- ส่วนที่ 1: ข้อมูลส่วนตัว -->
+                <fieldset class="border border-[#cbd5e1] rounded-[8px] p-[20px] mb-[20px]">
+                    <legend class="text-[18px] font-bold text-[#1e40af] px-[10px]">ข้อมูลส่วนตัว</legend>
+
+                    <div class="mb-[16px]">
+                        <label for="prefix" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            คำนำหน้าชื่อ <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <select id="prefix" name="prefix" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                            <option value="">-- เลือกคำนำหน้า --</option>
+                            <option value="นาย">นาย</option>
+                            <option value="นางสาว">นางสาว</option>
+                            <option value="นาง">นาง</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label for="fullname" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            ชื่อ - นามสกุล <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <input type="text" id="fullname" name="fullname" placeholder="เช่น นายธัญเทพ บุญมีชัย" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label for="citizen_id" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            เลขประจำตัวประชาชน 13 หลัก <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <input type="text" id="citizen_id" name="citizen_id" maxlength="13" placeholder="กรอกตัวเลข 13 หลัก" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label for="birthdate" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            วัน/เดือน/ปีเกิด <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <input type="date" id="birthdate" name="birthdate" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label class="block font-semibold mb-[6px] text-[#1e293b]">
+                            เพศ <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <div class="flex gap-[20px]">
+                            <label class="inline-flex items-center gap-[6px] font-normal cursor-pointer text-[#1e293b]">
+                                <input type="radio" name="gender" value="male" required class="accent-[#2563eb]"> ชาย
+                            </label>
+                            <label class="inline-flex items-center gap-[6px] font-normal cursor-pointer text-[#1e293b]">
+                                <input type="radio" name="gender" value="female" class="accent-[#2563eb]"> หญิง
+                            </label>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- ส่วนที่ 2: ข้อมูลการศึกษาและการติดต่อ -->
+                <fieldset class="border border-[#cbd5e1] rounded-[8px] p-[20px] mb-[20px]">
+                    <legend class="text-[18px] font-bold text-[#1e40af] px-[10px]">ข้อมูลการศึกษาและการติดต่อ</legend>
+
+                    <div class="mb-[16px]">
+                        <label for="major" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            สาขาวิชาที่สมัคร <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <select id="major" name="major" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                            <option value="">-- เลือกสาขาวิชา --</option>
+                            <option value="it">เทคโนโลยีสารสนเทศ</option>
+                            <option value="com">คอมพิวเตอร์ธุรกิจ</option>
+                            <option value="elec">ช่างไฟฟ้ากำลัง</option>
+                            <option value="mech">ช่างยนต์</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label for="phone" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            เบอร์โทรศัพท์ติดต่อ <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <input type="tel" id="phone" name="phone" placeholder="08X-XXX-XXXX" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label for="email" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            อีเมล <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <input type="email" id="email" name="email" placeholder="example@email.com" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15">
+                    </div>
+
+                    <div class="mb-[16px]">
+                        <label for="address" class="block font-semibold mb-[6px] text-[#1e293b]">
+                            ที่อยู่ปัจจุบัน <span class="text-[#ef4444] font-bold">*</span>
+                        </label>
+                        <textarea id="address" name="address" rows="3" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" required
+                            class="w-full py-[10px] px-[12px] text-[15px] text-[#333333] bg-[#f8fafc] border border-[#cbd5e1] rounded-[6px] transition duration-200 focus:outline-none focus:border-[#2563eb] focus:bg-white focus:ring-[3px] focus:ring-[#2563eb]/15"></textarea>
+                    </div>
+                </fieldset>
+
+                <!-- ปุ่มกด -->
+                <div class="text-center mt-[10px]">
+                    <button type="submit"
+                        class="text-[16px] font-semibold py-[10px] px-[28px] rounded-[6px] cursor-pointer mx-[6px] bg-[#2563eb] text-white hover:bg-[#1d4ed8] transition duration-200">
+                        ลงทะเบียน
+                    </button>
+                    <button type="reset"
+                        class="text-[16px] font-semibold py-[10px] px-[28px] rounded-[6px] cursor-pointer mx-[6px] bg-[#e2e8f0] text-[#334155] border border-[#cbd5e1] hover:bg-[#cbd5e1] transition duration-200">
+                        ล้างข้อมูล
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- ส่วนท้าย #main-footer -->
+    <footer id="main-footer" class="bg-[#1e293b] text-[#cbd5e1] text-center py-[18px] px-[20px] mt-[30px] text-[14px]">
+        <p>&copy; 2026 งานทะเบียนและวัดผล | รายวิชา 31901-2005 การพัฒนาซอฟต์แวร์ด้วยเทคโนโลยี Back-End</p>
+    </footer>
+
+</body>
+</html>
