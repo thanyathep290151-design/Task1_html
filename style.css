@@ -1,0 +1,175 @@
+/* ข้อ 4 & 5: ตั้งค่าพื้นฐานของหน้าเว็บ ฟอนต์ สีพื้นหลัง และระยะห่างบรรทัด */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    background-color: #f0f4f8; /* สีพื้นหลังโทนฟ้าอ่อนสบายตา */
+    color: #333333;
+}
+
+/* ข้อ 3, 4 & 5: ตกแต่งส่วนหัว #main-header */
+#main-header {
+    background-color: #1e40af; /* สีน้ำเงินเข้ม (Hex) */
+    color: #ffffff;
+    text-align: center;
+    padding: 30px 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+#main-header h1 {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+#main-header p {
+    font-size: 15px;
+    color: #e0e7ff;
+}
+
+/* ข้อ 2 & 4: ตกแต่งข้อความเน้นใน <span> */
+.highlight {
+    color: #fde047; /* สีเหลืองสว่างตัดกับพื้นน้ำเงิน */
+    font-weight: 700;
+}
+
+.required-mark {
+    color: #ef4444; /* สีแดงเน้นจุดสำคัญ */
+    font-weight: bold;
+}
+
+#main-header .required-mark {
+    color: #fca5a5; /* สีแดงอ่อนบนพื้นเข้มให้อ่านง่าย */
+}
+
+/* ข้อ 3, 4 & 6: กล่องคอนเทนเนอร์หลักของฟอร์ม */
+.form-container {
+    width: 80%;
+    max-width: 700px;
+    margin: 20px auto;
+    background-color: #ffffff; /* สีขาวตามโจทย์ */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ข้อ 6: ตกแต่งเส้นขอบและระยะห่างของ <fieldset> */
+fieldset {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+legend {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e40af;
+    padding: 0 10px;
+}
+
+/* ข้อ 2, 3 & 6: กล่องย่อยของแต่ละช่องรับข้อมูล */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1e293b;
+}
+
+/* จัดเรียงตัวเลือก Radio ให้อยู่แนวนอน */
+.inline-options {
+    display: flex;
+    gap: 20px;
+}
+
+.inline-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+/* ข้อ 6: ตกแต่งช่องรับข้อมูล input, select, textarea */
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: 'Sarabun', sans-serif;
+    font-size: 15px;
+    color: #333333;
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ข้อ 3 & 6: ตกแต่งปุ่มกดทั้งสองปุ่ม */
+.button-group {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.btn-submit,
+.btn-reset {
+    font-family: 'Sarabun', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 10px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 0 6px;
+    transition: background-color 0.2s;
+}
+
+.btn-submit {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-submit:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-reset {
+    background-color: #e2e8f0;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+}
+
+.btn-reset:hover {
+    background-color: #cbd5e1;
+}
+
+/* ข้อ 3 & 5: ตกแต่งส่วนท้าย #main-footer */
+#main-footer {
+    background-color: #1e293b;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 18px 20px;
+    margin-top: 30px;
+    font-size: 14px;
+}

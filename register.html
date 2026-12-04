@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบฟอร์มลงทะเบียนนักศึกษาใหม่</title>
+    <!-- นำเข้าฟอนต์ภาษาไทย Sarabun จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- ข้อ 1: เชื่อมโยงไฟล์ style.css -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ข้อ 3: ID Selector #main-header -->
+    <header id="main-header">
+        <h1>แบบฟอร์มลงทะเบียนนักศึกษาใหม่ <span class="highlight">ประจำปีการศึกษา 2569</span></h1>
+        <p>กรุณากรอกข้อมูลให้ครบถ้วน ช่องที่มีเครื่องหมาย <span class="required-mark">*</span> จำเป็นต้องกรอก</p>
+    </header>
+
+    <!-- ข้อ 2 & 3: กล่องคอนเทนเนอร์หลัก .form-container -->
+    <div class="form-container">
+        <form action="#" method="post">
+            
+            <!-- ส่วนที่ 1: ข้อมูลส่วนตัว -->
+            <fieldset>
+                <legend>ข้อมูลส่วนตัว</legend>
+
+                <div class="form-group">
+                    <label for="prefix">คำนำหน้าชื่อ <span class="required-mark">*</span></label>
+                    <select id="prefix" name="prefix" required>
+                        <option value="">-- เลือกคำนำหน้า --</option>
+                        <option value="นาย">นาย</option>
+                        <option value="นางสาว">นางสาว</option>
+                        <option value="นาง">นาง</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="fullname">ชื่อ - นามสกุล <span class="required-mark">*</span></label>
+                    <input type="text" id="fullname" name="fullname" placeholder="เช่น นายธัญเทพ บุญมีชัย" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="citizen_id">เลขประจำตัวประชาชน 13 หลัก <span class="required-mark">*</span></label>
+                    <input type="text" id="citizen_id" name="citizen_id" maxlength="13" placeholder="กรอกตัวเลข 13 หลัก" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="birthdate">วัน/เดือน/ปีเกิด <span class="required-mark">*</span></label>
+                    <input type="date" id="birthdate" name="birthdate" required>
+                </div>
+
+                <div class="form-group">
+                    <label>เพศ <span class="required-mark">*</span></label>
+                    <div class="inline-options">
+                        <label><input type="radio" name="gender" value="male" required> ชาย</label>
+                        <label><input type="radio" name="gender" value="female"> หญิง</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- ส่วนที่ 2: ข้อมูลการศึกษาและการติดต่อ -->
+            <fieldset>
+                <legend>ข้อมูลการศึกษาและการติดต่อ</legend>
+
+                <div class="form-group">
+                    <label for="major">สาขาวิชาที่สมัคร <span class="required-mark">*</span></label>
+                    <select id="major" name="major" required>
+                        <option value="">-- เลือกสาขาวิชา --</option>
+                        <option value="it">เทคโนโลยีสารสนเทศ</option>
+                        <option value="com">คอมพิวเตอร์ธุรกิจ</option>
+                        <option value="elec">ช่างไฟฟ้ากำลัง</option>
+                        <option value="mech">ช่างยนต์</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">เบอร์โทรศัพท์ติดต่อ <span class="required-mark">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="08X-XXX-XXXX" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">อีเมล <span class="required-mark">*</span></label>
+                    <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">ที่อยู่ปัจจุบัน <span class="required-mark">*</span></label>
+                    <textarea id="address" name="address" rows="3" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด รหัสไปรษณีย์" required></textarea>
+                </div>
+            </fieldset>
+
+            <!-- ปุ่มกด -->
+            <div class="button-group">
+                <button type="submit" class="btn-submit">ลงทะเบียน</button>
+                <button type="reset" class="btn-reset">ล้างข้อมูล</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- ข้อ 3: ID Selector #main-footer -->
+    <footer id="main-footer">
+        <p>&copy; 2026 งานทะเบียนและวัดผล | รายวิชา 31901-2005 การพัฒนาซอฟต์แวร์ด้วยเทคโนโลยี Back-End</p>
+    </footer>
+
+</body>
+</html>
